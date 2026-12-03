@@ -22,7 +22,7 @@ BASE = "https://api.vercel.com"
 TEAM_ID = "team_tyAYJqnkNlm1Wn8MES9wYfHU"
 SITE_DIR = "/home/hatch/workspace/reactive-arbitrage/frontend"
 VIDEO = "/home/hatch/workspace/reactive-arbitrage/docs/demo-video.mp4"
-FILES = ["index.html", "style.css", "app.js", "config.js", "demo-video.mp4"]
+FILES = ["index.html", "style.css", "app.js", "config.js", "demo-video.mp4", "logo.webp"]
 PROJECT_NAME = "flasharb"
 
 
