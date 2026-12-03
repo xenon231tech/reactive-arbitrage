@@ -145,9 +145,9 @@
       "test2_reactSec": 0
     },
     "reserves_2026_12_04": {
-      "rscReserves": "0.0",
-      "rscDebt": "0.0066891",
-      "note": "RSC is in debt after test 2 — it is suspended until topped up with lREACT. Future demos need a top-up (lREACT faucet: send Sepolia ETH to 0x9b9BB25f1A81078C544C829c5EB7822d747Cf434, ~1 ETH = 100 lREACT)."
+      "rscReserves": "0.1933109",
+      "rscDebt": "0.0",
+      "note": "Topped up 4 Dec 2026 ~05:33 WIB (verified live via RPC): 0.01 Sepolia ETH sent to the lREACT faucet (tx 0x69ef1538542e760e669042d14b8925080e3651af38d61e22ea499280bcddeac1, block 12265721) credited +1.05 lREACT to the hunting wallet on Lasna (0.0018205 -> 1.0518205); then 0.2 lREACT deposited to the RSC via SYSTEM.depositTo (tx 0xff6dbfd109bd58a0b718d595ee3c35ba3bc6f4f872b90693dbfa640828b03652, block 9887429, gas 52220), clearing the 0.0066891 debt and leaving reserves 0.1933109 lREACT. RSC is active again. Hunting wallet after: Lasna 0.8465985 lREACT, Sepolia 0.0400079 ETH."
     },
     "executorReserves": "0.0005 ETH each chain",
     "executorInventory": "2000 FLASH + 2000 mUSD each chain",

@@ -69,9 +69,12 @@ detection, spread math, dual-callback fan-out and authenticated execution
 are real. A spread that appears and disappears between emitted events is
 missed. The two legs are separate callbacks; if one leg failed, the
 position would be unbalanced until the next opportunity (demo legs are
-sized from pre-funded inventory). After test 2 the RSC is in debt
-(0.0066891 lREACT) and suspended until topped up — funds are delayed,
-never lost.
+sized from pre-funded inventory). After test 2 the RSC was in debt
+(0.0066891 lREACT) and suspended; it was topped up 4 Dec 2026 ~05:33 WIB
+(faucet tx `0x69ef1538542e760e669042d14b8925080e3651af38d61e22ea499280bcddeac1`,
+depositTo tx `0xff6dbfd109bd58a0b718d595ee3c35ba3bc6f4f872b90693dbfa640828b03652`)
+and is active again — reserves 0.1933109 lREACT, debt 0.0 (verified live
+via RPC).
 
 ## Submission checklist
 
