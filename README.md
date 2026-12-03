@@ -92,7 +92,16 @@ credited +1.05 lREACT on Lasna, then 0.2 lREACT deposited to the RSC via
 `0xff6dbfd109bd58a0b718d595ee3c35ba3bc6f4f872b90693dbfa640828b03652`),
 clearing the debt — reserves now 0.1933109 lREACT, debt 0.0 (verified live
 via RPC). Hunting wallet after: Lasna 0.8465985 lREACT, Sepolia 0.0400079
-ETH. Executors remain funded (0.0005 ETH reserves each) with
+ETH. Big top-up 4 Dec 2026 ~05:56 WIB: 0.6 lREACT deposited via
+`SYSTEM.depositTo` (tx
+`0xc0e59e33f27b603b2062f59016bb2056bfb8b4858e2a394a887da67ea14d0151`),
+then 0.01 Sepolia ETH to the faucet (tx
+`0xf3d3c6f672f24de13ed44870a0d1bdb9d64a89a7a724595dc0071a1d9c3b6a13`)
+credited +1.05 lREACT, then 0.21 lREACT deposited (tx
+`0x8e581a4d13174d7c10bab44f3bcc470d7bb92cd5769872cff962236b86c82f7b`) —
+reserves now 1.0033109 lREACT, debt 0.0 (verified live via RPC), ~20–40
+reactions of runway. Hunting wallet after: Lasna 1.0796595 lREACT,
+Sepolia 0.0300079 ETH. Executors remain funded (0.0005 ETH reserves each) with
 2,000 FLASH + 2,000 mUSD inventory each. A previous RSC v1 deployment
 (`0x3538c6977193B27DCcd7699Ce382724320CEaDA9`) had an `opCode` bug — it
 required `opCode == 3` but `PriceUpdated` (no indexed params) is a LOG1
