@@ -1,0 +1,84 @@
+# FlashArb — DoraHacks submission draft
+## Reactive Omni Buildathon · Track 1 "Every Second Counts"
+
+> **DO NOT SUBMIT YET** — parent agent verifies first, then submits.
+> Placeholders marked [TODO].
+
+## Form fields
+
+- **Name:** FlashArb
+- **Brief:** When two chains disagree on a price by 2% or more, FlashArb buys low and sells high — automatically, in seconds, with no bot and no keeper. One Reactive reaction fires two callbacks: buy on the cheap chain, sell on the expensive chain.
+- **Tags:** Reactive Network, DeFi, Cross-chain, Arbitrage, Automation, Solidity, Base Sepolia, Unichain Sepolia
+- **Website:** https://flasharb-xenon231techs-projects.vercel.app/
+- **GitHub:** https://github.com/xenon231tech/reactive-arbitrage
+- **Video:** [TODO — user uploads demo video to YouTube; mirror: https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4]
+- **Blockchain:** Reactive Network (Lasna testnet) · Base Sepolia · Unichain Sepolia
+
+## Description (for the DoraHacks description box)
+
+FlashArb is a cross-chain arbitrage sniper. A Reactive Smart Contract on
+Reactive Lasna testnet watches the price of the same asset (FLASH) on Base
+Sepolia and on Unichain Sepolia. The moment the cross-chain spread reaches
+the threshold (default 2%), one `react()` fires **two callbacks in the same
+reaction** — BUY on the cheap chain, SELL on the expensive chain. The two
+legs together are one arbitrage round: FLASH nets to zero across both
+executors, mUSD nets positive by exactly the spread. No bot, no keeper, no
+off-chain service — the speed comes from Reactive itself.
+
+**How Reactive powers it (the core, not a bolt-on):** the RSC subscribes to
+`PriceUpdated` on both pools and keeps the latest price per chain. When a
+new price makes the spread reach 2%, it emits `ArbOpportunity` and requests
+both callbacks in the same `react()`. If Reactive stops, nothing trades —
+the arbitrage IS the reactive contract.
+
+**Live on testnet (verified end-to-end TWICE, both directions):**
+
+- FLASH / mUSD (both chains, same addresses): `0x5C89EAf1C49854D4A14D1Aa47215D905dBEF69C3` / `0x8b6B3E6cFaF44fD283DD4f83e92ADf426EFECe2c`
+- ArbPool (both chains): `0xe3AE98A548dC2d8B41080A4626308F52E1Cb6b1a`
+- ArbExecutor (both chains): `0x439a7bbe66281e4Bede8a058CC6AA6D020648517`
+- Reactive contract (Lasna): `0xC88521847198893af1be514D82F2f2e5f8da19d1`
+
+**Latency — measured as origin event block timestamp → slowest callback
+block timestamp, all on-chain:**
+
+Test 1 — Uni $1.05 vs Base $1.00 (spread 5%), full loop **7s** (react 4s):
+origin `0xf1944397ddefcea9d72c1b9c3285bb774a3709eb1813706ff4fa32072590e622`,
+react `0x4d5410e611a0efc0c7a30170636f2ec5720f571d21e65c347b138c2eea1d397b`,
+BUY Base `0xf8cef5be9eea423254945e1ded72dc7ef3e28f83d7324e807abb2f58decafb95`
+(100 mUSD → 100 FLASH),
+SELL Uni `0x7c933541f94d1d95e4b0f015ed96c71f998262f6f060de977454d87c2aabdcbe`
+(100 FLASH → 105 mUSD).
+Profit: **+5.0 mUSD, FLASH net 0.0.**
+
+Test 2 — Base $1.10 vs Uni $1.05 (spread 4.76%, reverse direction), full loop
+**2s** (react 0s):
+origin `0x17061b20b128a60e49346d55b0e4d02e2f752b299e2c7a6f123b7a2b503eb23d`,
+react `0x11af4a8fd2ff007bf18c3c4bcec56c4fb8df919ea69c5c60ada4fc88a72e79dd`,
+SELL Base `0x3285b83b4ae59c9a7f0a7ae8d2db6100856a90a37a74b9a859342dd137977be4`
+(100 FLASH → 110 mUSD),
+BUY Uni `0xe6e6a10b521ffcf28e7d4e2ae54a1d18583014d49c8ed392442530e8407b3f58`
+(105 mUSD → 100 FLASH).
+Profit: **+5.0 mUSD, FLASH net 0.0.**
+
+Cumulative: 4 trades, **+10.0 mUSD**, FLASH net 0.0. Full evidence:
+`deployments.json` in the repo.
+
+**Honest limits:** the pools are fixed-price test fixtures (owner-set
+price, no fees/slippage) so the demo is deterministic — the Reactive
+detection, spread math, dual-callback fan-out and authenticated execution
+are real. A spread that appears and disappears between emitted events is
+missed. The two legs are separate callbacks; if one leg failed, the
+position would be unbalanced until the next opportunity (demo legs are
+sized from pre-funded inventory). After test 2 the RSC is in debt
+(0.0066891 lREACT) and suspended until topped up — funds are delayed,
+never lost.
+
+## Submission checklist
+
+- [x] Repo link — https://github.com/xenon231tech/reactive-arbitrage (push pending)
+- [x] Reactive contract address: `0xC88521847198893af1be514D82F2f2e5f8da19d1` (Lasna)
+- [x] Destination contract addresses: `0x439a7bbe66281e4Bede8a058CC6AA6D020648517` (Base Sepolia + Unichain Sepolia)
+- [x] Transaction hashes: see Description above + `deployments.json`
+- [ ] Demo video (max 3 min) — [TODO]
+- [x] Frontend deployed — https://flasharb-xenon231techs-projects.vercel.app/ (verified 200, SSO off, 4 Dec 2026)
+- [ ] Submit on DoraHacks — user's step, with parent's copy-paste values

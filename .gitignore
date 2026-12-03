@@ -1,0 +1,6 @@
+/foundry/lib/
+/foundry/out/
+/foundry/cache/
+node_modules/
+.video-work/
+.video-work.log

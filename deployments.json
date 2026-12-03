@@ -1,0 +1,157 @@
+{
+  "bridge": {
+    "base": {
+      "bridge": "0xfd0Bf71F60660E2f608ed56e1659C450eB113120",
+      "tx": "0xcf93d4a46f96ee46a591530e7e341b52555c2e625b3ed6801e37ec38fd8f5fbe",
+      "amount": "0.0025"
+    },
+    "uni": {
+      "bridge": "0xea58fcA6849d79EAd1f26608855c2D6407d54Ce2",
+      "tx": "0x4b64eed829708a1b248ea2d971e1574d19c37e44d8517db7d9eae6b4bf81ebf6",
+      "amount": "0.0025"
+    }
+  },
+  "uni": {
+    "flash": {
+      "address": "0x5C89EAf1C49854D4A14D1Aa47215D905dBEF69C3",
+      "tx": "0xbb7f23facb72e529ac051765a68df0a7e47a19bb44fc90799b48f2c97ee3c691"
+    },
+    "musd": {
+      "address": "0x8b6B3E6cFaF44fD283DD4f83e92ADf426EFECe2c",
+      "tx": "0x59e29223362a357240fd644ad9ff08f04b56f814ae3ff46409e9d6917cf274b4"
+    },
+    "pool": {
+      "address": "0xe3AE98A548dC2d8B41080A4626308F52E1Cb6b1a",
+      "tx": "0xb7e23d0896fa9f981524a41cec191de4b79d1bac2d31cac4920a6d67c263352c",
+      "price": "1.0"
+    },
+    "executor": {
+      "address": "0x439a7bbe66281e4Bede8a058CC6AA6D020648517",
+      "tx": "0x368dba0088202cdf843328860867e79402cc99ed2a4145f83f80d0c2dee04a4d"
+    }
+  },
+  "base": {
+    "flash": {
+      "address": "0x5C89EAf1C49854D4A14D1Aa47215D905dBEF69C3",
+      "tx": "0x001028b475e3d1f6e130d4fa1255d125c4a67504bffe75cd2c5d0d00d930ae1e"
+    },
+    "musd": {
+      "address": "0x8b6B3E6cFaF44fD283DD4f83e92ADf426EFECe2c",
+      "tx": "0xac45697ed81082f4693e9290fb74da2cf94858de02ca6591109e22a9bfe0b289"
+    },
+    "pool": {
+      "address": "0xe3AE98A548dC2d8B41080A4626308F52E1Cb6b1a",
+      "tx": "0xc565933bf1ef8c724c367c7db101ea6ba2f03346ce04522e0daafc5017999efc",
+      "price": "1.0"
+    },
+    "executor": {
+      "address": "0x439a7bbe66281e4Bede8a058CC6AA6D020648517",
+      "tx": "0x682acdf3c8221aa3f724dd038ebd6c7b38b0916bd71154600621f444c6e837f7"
+    }
+  },
+  "reactive": {
+    "address": "0xC88521847198893af1be514D82F2f2e5f8da19d1",
+    "tx": "0x158dbc20e231671a1cbfb8bd6a1b0fb2b78c9e5350a10fd8ab85b46083285f0a",
+    "deployBlock": 9877048
+  },
+  "setup": {
+    "done": true
+  },
+  "seed": {
+    "done": true
+  },
+  "e2e": {
+    "test1": {
+      "originTx": "0xf1944397ddefcea9d72c1b9c3285bb774a3709eb1813706ff4fa32072590e622",
+      "primeTx": "0xb92d34d39d6efb315aa6ada662fa6f709f95deaeb3e9cc6040cdd7bad55d17d6",
+      "originChain": "uni",
+      "originBlock": 69473934,
+      "originTimestamp": 1796326362,
+      "newPrice": "1.05",
+      "tradesBefore": 0,
+      "tradesAfter": 2,
+      "musdDelta": "5.0",
+      "flashDelta": "0.0",
+      "pollSeconds": 12,
+      "uniCallbackTx": "0x7c933541f94d1d95e4b0f015ed96c71f998262f6f060de977454d87c2aabdcbe",
+      "uniCallbackBlock": 69473941,
+      "uniCallbackTimestamp": 1796326369,
+      "reactTx": "0x4d5410e611a0efc0c7a30170636f2ec5720f571d21e65c347b138c2eea1d397b",
+      "reactBlock": 9877393,
+      "reactTimestamp": 1796326366,
+      "fullLoopLatencySec": 7,
+      "reactLatencySec": 4,
+      "baseCallbackTx": "0xf8cef5be9eea423254945e1ded72dc7ef3e28f83d7324e807abb2f58decafb95",
+      "baseCallbackBlock": 67022498,
+      "baseCallbackTimestamp": 1796326368
+    },
+    "test2": {
+      "originTx": "0x17061b20b128a60e49346d55b0e4d02e2f752b299e2c7a6f123b7a2b503eb23d",
+      "primeTx": null,
+      "originChain": "base",
+      "originBlock": 67022889,
+      "originTimestamp": 1796326446,
+      "newPrice": "1.10",
+      "tradesBefore": 2,
+      "tradesAfter": 4,
+      "musdDelta": "5.0",
+      "flashDelta": "0.0",
+      "pollSeconds": 12,
+      "baseCallbackTx": "0x3285b83b4ae59c9a7f0a7ae8d2db6100856a90a37a74b9a859342dd137977be4",
+      "baseCallbackBlock": 67022895,
+      "baseCallbackTimestamp": 1796326447,
+      "uniCallbackTx": "0xe6e6a10b521ffcf28e7d4e2ae54a1d18583014d49c8ed392442530e8407b3f58",
+      "uniCallbackBlock": 69474020,
+      "uniCallbackTimestamp": 1796326448,
+      "reactTx": "0x11af4a8fd2ff007bf18c3c4bcec56c4fb8df919ea69c5c60ada4fc88a72e79dd",
+      "reactBlock": 9877467,
+      "reactTimestamp": 1796326446,
+      "fullLoopLatencySec": 2,
+      "reactLatencySec": 0
+    }
+  },
+  "superseded": {
+    "reactive_v1_broken_opcode_bug": {
+      "address": "0x3538c6977193B27DCcd7699Ce382724320CEaDA9",
+      "tx": "0xc42a72014b81adb3443e10c0465ba82a0a56a320e9dee620fb1d108d50162d97",
+      "note": "required opCode==3 but PriceUpdated (LOG1) has opCode 1; ignored all price events. Its 0.177411 lREACT reserves are stranded (no withdraw in the Reactive system interface)."
+    },
+    "executor_v1_wrong_rsc": {
+      "address": "0x11F07a9f97094627568e99bc9910119afA999dE7",
+      "note": "pointed at RSC v1; never used for a trade."
+    }
+  },
+  "summary": {
+    "reactive": "0xC88521847198893af1be514D82F2f2e5f8da19d1",
+    "executors": "0x439a7bbe66281e4Bede8a058CC6AA6D020648517",
+    "pools": "0xe3AE98A548dC2d8B41080A4626308F52E1Cb6b1a",
+    "tokens": {
+      "FLASH": "0x5C89EAf1C49854D4A14D1Aa47215D905dBEF69C3",
+      "mUSD": "0x8b6B3E6cFaF44fD283DD4f83e92ADf426EFECe2c"
+    },
+    "poolPrices_2026_12_04": {
+      "baseSepolia": "1.10",
+      "unichainSepolia": "1.05"
+    },
+    "e2e_cumulative": {
+      "trades": 4,
+      "musdProfit": "+10.0",
+      "flashNet": "0.0"
+    },
+    "latencies": {
+      "test1_fullLoopSec": 7,
+      "test1_reactSec": 4,
+      "test2_fullLoopSec": 2,
+      "test2_reactSec": 0
+    },
+    "reserves_2026_12_04": {
+      "rscReserves": "0.0",
+      "rscDebt": "0.0066891",
+      "note": "RSC is in debt after test 2 — it is suspended until topped up with lREACT. Future demos need a top-up (lREACT faucet: send Sepolia ETH to 0x9b9BB25f1A81078C544C829c5EB7822d747Cf434, ~1 ETH = 100 lREACT)."
+    },
+    "executorReserves": "0.0005 ETH each chain",
+    "executorInventory": "2000 FLASH + 2000 mUSD each chain",
+    "sourcify": "All 9 contracts exact_match on Sourcify (checked 4 Dec 2026): FLASH/mUSD/ArbPool/ArbExecutor on Base Sepolia (84532) and Unichain Sepolia (1301), FlashArbReactive on Lasna (5318007). Note: tokens+pools were deployed before the optimizer was enabled, so they verify with optimizer OFF; executors+RSC verify with optimizer ON (200 runs).",
+    "frontend": "https://flasharb-xenon231techs-projects.vercel.app/ (Vercel, SSO off, verified HTTP 200 twice, 4 Dec 2026)"
+  }
+}

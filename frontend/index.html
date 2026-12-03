@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashArb — Cross-Chain Arbitrage Sniper, Powered by Reactive</title>
+<meta name="description" content="FlashArb: a Reactive Smart Contract on Lasna watches FLASH prices on Base Sepolia and Unichain Sepolia. When the spread hits 2%, it fires two callbacks — BUY cheap, SELL expensive — in one reaction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+<script src="./config.js"></script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-badges">
+    <span class="badge">Reactive Omni Buildathon &middot; Track 1</span>
+    <span class="notice">Testnet only &mdash; Base Sepolia + Unichain Sepolia + Lasna</span>
+    <span class="live-pill"><span class="pulse"></span><span id="livePillText">LIVE ON TESTNET</span></span>
+  </div>
+  <h1>Flash<span>Arb</span></h1>
+  <p class="pitch">The same asset, two prices. A Reactive Smart Contract watches FLASH on Base Sepolia and Unichain Sepolia &mdash; the moment the spread hits 2%, it fires <strong>two callbacks in one reaction</strong>: BUY on the cheap chain, SELL on the expensive chain.</p>
+  <p class="sub">No bot. No keeper. No polling. The reaction is on-chain and event-driven &mdash; reaction time is the product. Every number on this page is read live from public RPCs in your browser. If a contract is not deployed yet, the panel says &ldquo;deploying&hellip;&rdquo; &mdash; numbers are never invented.</p>
+  <div id="deployBanner" class="deploy-banner" hidden>
+    <strong>Deploying&hellip;</strong> <span id="deployBannerText">Some contract addresses are still placeholders in config.js. Live panels for those contracts will appear once the deployer fills them in.</span>
+  </div>
+</header>
+
+<!-- Pipeline -->
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sec-sub">One price move in, two executed legs out. The Reactive contract in the middle does all the deciding.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Price event</h3>
+      <p>An ArbPool owner sets a new price. The pool emits <code>PriceUpdated(price, timestamp)</code> on Base Sepolia or Unichain Sepolia.</p>
+    </div>
+    <div class="step core">
+      <div class="num">2</div><span class="tag">REACTIVE CORE</span>
+      <h3>Lasna reacts</h3>
+      <p>FlashArbReactive on Lasna is subscribed to both pools. It stores the price, computes the spread, and if spread &ge; threshold (2%) it emits <code>ArbOpportunity</code>.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Two callbacks</h3>
+      <p>The same <code>react()</code> requests two callbacks: BUY on the cheap chain&rsquo;s executor, SELL on the expensive chain&rsquo;s executor &mdash; 100 FLASH per leg.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h3>Profit</h3>
+      <p>FLASH nets to zero across both executors; mUSD nets positive by exactly the spread. Example: $1.00 vs $1.05 &rarr; +5 mUSD per round.</p>
+    </div>
+  </div>
+  <p class="arrow">PriceUpdated &rarr; react() on Lasna &rarr; 2 callbacks &rarr; Executed on both chains &nbsp;&middot;&nbsp; full loop measured in seconds, with real block timestamps.</p>
+</section>
+
+<!-- Live spread monitor -->
+<section id="monitor">
+  <h2>Live spread monitor</h2>
+  <p class="sec-sub">Pool <code>price()</code> on both chains, read live. Spread is (high &minus; low) / low. The sniper fires at the threshold set on-chain.</p>
+
+  <div class="toolbar">
+    <button class="btn primary" id="refreshBtn" type="button">Refresh</button>
+    <span class="small muted" id="lastUpdated">Last updated: never</span>
+    <span class="spacer"></span>
+    <span class="small dim" id="rpcStatus"><span class="status-dot"></span>Connecting&hellip;</span>
+  </div>
+  <div id="globalError"></div>
+
+  <div class="grid cols2">
+    <div class="card price-card" id="basePriceCard">
+      <div class="chain-head">
+        <span class="chain-dot base-dot"></span>
+        <div>
+          <div class="chain-name">Base Sepolia</div>
+          <div class="chain-id">Chain 84532 &middot; ArbPool</div>
+        </div>
+        <span class="chain-status" id="baseStatus"><span class="status-dot"></span>Connecting&hellip;</span>
+      </div>
+      <div class="big-price" id="basePriceValue"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub">mUSD per FLASH &middot; <span id="basePriceNote">pool price() — live</span></div>
+      <p class="addr-line"><span class="dim small">Pool&nbsp;</span><span class="addr" id="basePoolAddr">deploying&hellip;</span></p>
+      <div class="row">
+        <a id="basePoolLink" href="https://sepolia.basescan.org" target="_blank" rel="noopener" hidden>View pool on Basescan</a>
+      </div>
+    </div>
+    <div class="card price-card" id="uniPriceCard">
+      <div class="chain-head">
+        <span class="chain-dot uni-dot"></span>
+        <div>
+          <div class="chain-name">Unichain Sepolia</div>
+          <div class="chain-id">Chain 1301 &middot; ArbPool</div>
+        </div>
+        <span class="chain-status" id="uniStatus"><span class="status-dot"></span>Connecting&hellip;</span>
+      </div>
+      <div class="big-price" id="uniPriceValue"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub">mUSD per FLASH &middot; <span id="uniPriceNote">pool price() — live</span></div>
+      <p class="addr-line"><span class="dim small">Pool&nbsp;</span><span class="addr" id="uniPoolAddr">deploying&hellip;</span></p>
+      <div class="row">
+        <a id="uniPoolLink" href="https://sepolia.uniscan.xyz" target="_blank" rel="noopener" hidden>View pool on Uniscan</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gauge-card">
+    <div class="gauge-head">
+      <div>
+        <div class="stat-label">Cross-chain spread</div>
+        <div class="gauge-big"><span id="spreadValue">—</span><span class="gauge-unit">%</span></div>
+        <div class="stat-sub" id="spreadLabel">Waiting for both prices&hellip;</div>
+      </div>
+      <div class="gauge-side">
+        <div class="stat-label">Threshold (on-chain)</div>
+        <div class="gauge-threshold" id="thresholdValue">—</div>
+        <div class="stat-sub">Trade size: <span id="tradeSizeValue">—</span> FLASH / leg</div>
+        <div class="stat-sub">Expected profit at current spread: <strong id="expectedProfitValue">—</strong></div>
+      </div>
+    </div>
+    <div class="gauge-track" role="img" aria-label="Spread gauge, 0 to 10 percent, threshold marker at 2 percent">
+      <div class="gauge-fill" id="gaugeFill" style="width:0%"></div>
+      <div class="gauge-marker" id="gaugeMarker" style="left:20%"></div>
+      <div class="gauge-marker-label" id="gaugeMarkerLabel" style="left:20%">fire at 2%</div>
+    </div>
+    <div class="gauge-scale"><span>0%</span><span>2.5%</span><span>5%</span><span>7.5%</span><span>10%+</span></div>
+    <div class="gauge-state" id="spreadState">—</div>
+  </div>
+</section>
+
+<!-- Reactive contract state -->
+<section id="reactive">
+  <h2>Reactive contract &mdash; Lasna</h2>
+  <p class="sec-sub">FlashArbReactive state, read live from Lasna. This is the contract that decides, not a dashboard calculation.</p>
+  <div class="grid cols4">
+    <div class="card">
+      <div class="stat-label">Threshold</div>
+      <div class="stat-value" id="rscThreshold"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub">thresholdBps &middot; 200 bps = 2%</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Opportunities fired</div>
+      <div class="stat-value" id="rscOpportunities"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub">totalOpportunities (on-chain)</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Callbacks requested</div>
+      <div class="stat-value" id="rscCallbacks"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub">totalCallbacksRequested &middot; 2 per round</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Last executed pair</div>
+      <div class="stat-value small-value" id="rscLastPair"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub" id="rscLastAt">lastExecutedBasePrice / lastExecutedUniPrice</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div id="rscBody"><p class="loading">Loading Reactive state&hellip;</p></div>
+    <p class="addr-line"><span class="dim small">Reactive&nbsp;</span><span class="addr" id="rscAddr">deploying&hellip;</span></p>
+    <div class="row">
+      <a id="rscLink" href="https://lasna.reactscan.net" target="_blank" rel="noopener" hidden>View on Reactscan</a>
+      <span class="small dim" id="lasnaStatus"><span class="status-dot"></span>Lasna: connecting&hellip;</span>
+    </div>
+  </div>
+</section>
+
+<!-- Profit accounting -->
+<section id="profit">
+  <h2>Profit accounting</h2>
+  <p class="sec-sub">Combined executor inventory vs the 4,000 mUSD + 4,000 FLASH seed (2,000 + 2,000 per executor). Live ERC20 balances — not a simulation.</p>
+  <div class="grid cols3">
+    <div class="card profit-card">
+      <div class="stat-label">Combined mUSD profit</div>
+      <div class="stat-value profit" id="totalProfitMusd"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub" id="combinedMusd">Combined mUSD balance: — (seed 4,000)</div>
+    </div>
+    <div class="card profit-card">
+      <div class="stat-label">Combined FLASH delta</div>
+      <div class="stat-value" id="totalProfitFlash"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub" id="combinedFlash">Combined FLASH balance: — (seed 4,000) &middot; should stay ~0</div>
+    </div>
+    <div class="card profit-card">
+      <div class="stat-label">Legs executed</div>
+      <div class="stat-value" id="totalTrades"><span class="loading">deploying&hellip;</span></div>
+      <div class="stat-sub" id="profitState">Counter check: mUSD received &minus; spent = —</div>
+    </div>
+  </div>
+
+  <div class="grid cols2" style="margin-top:16px">
+    <div class="card">
+      <h3 class="card-title">Executor &mdash; Base Sepolia</h3>
+      <p class="small muted card-sub">Counters read live from ArbExecutor on Base Sepolia.</p>
+      <div id="execBaseBody"><p class="loading">deploying&hellip;</p></div>
+      <p class="addr-line"><span class="dim small">Executor&nbsp;</span><span class="addr" id="baseExecAddr">deploying&hellip;</span></p>
+      <div class="row"><a id="baseExecLink" href="https://sepolia.basescan.org" target="_blank" rel="noopener" hidden>View on Basescan</a></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Executor &mdash; Unichain Sepolia</h3>
+      <p class="small muted card-sub">Counters read live from ArbExecutor on Unichain Sepolia.</p>
+      <div id="execUniBody"><p class="loading">deploying&hellip;</p></div>
+      <p class="addr-line"><span class="dim small">Executor&nbsp;</span><span class="addr" id="uniExecAddr">deploying&hellip;</span></p>
+      <div class="row"><a id="uniExecLink" href="https://sepolia.uniscan.xyz" target="_blank" rel="noopener" hidden>View on Uniscan</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Recent rounds -->
+<section id="rounds">
+  <h2>Recent arb rounds</h2>
+  <p class="sec-sub">Executed legs from both executors, last ~2,000 blocks (public RPCs reject unbounded log queries). Each leg links to its own chain&rsquo;s explorer.</p>
+  <div class="card">
+    <div id="roundsBody"><p class="loading">deploying&hellip;</p></div>
+  </div>
+  <div class="grid cols2" style="margin-top:16px">
+    <div class="card">
+      <h3 class="card-title">Opportunities seen on Lasna</h3>
+      <p class="small muted card-sub"><code>ArbOpportunity</code> events from FlashArbReactive.</p>
+      <div id="opportunitiesBody"><p class="loading">deploying&hellip;</p></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Prices seen on Lasna</h3>
+      <p class="small muted card-sub"><code>PriceSeen</code> events — what the Reactive contract actually observed.</p>
+      <div id="priceSeenBody"><p class="loading">deploying&hellip;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works detail + honesty note -->
+<section id="honesty">
+  <h2>What is mock vs real</h2>
+  <p class="sec-sub">An honest label, because this is a testnet demo judged on whether the Reactive contract really does the work.</p>
+  <div class="grid cols2">
+    <div class="card">
+      <h3 class="card-title">Real</h3>
+      <ul class="check-list">
+        <li>Reactive detection: the Lasna contract subscribes to <code>PriceUpdated</code> on both chains and computes the spread on-chain.</li>
+        <li>Dual-callback fan-out: one <code>react()</code> requests BUY + SELL callbacks to two different chains.</li>
+        <li>Authenticated execution: executors only accept callbacks from the Reactive contract via the official callback proxy.</li>
+        <li>Every number above: pool prices, thresholds, counters and balances are read live from RPCs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Mock / test fixture</h3>
+      <ul class="check-list">
+        <li>ArbPool is a fixed-price fixture: price moves only when the owner calls <code>setPrice</code>. It is not a real AMM — no fees, no slippage curve, price does not move with trades.</li>
+        <li>FLASH and mUSD are test tokens with no real-world value. In production the pool would be a real DEX pool (e.g. Uniswap <code>Sync</code>/<code>Swap</code>) with the same event shape.</li>
+        <li>Demo rounds are triggered by setting a pool price, not by organic market movement — that is what makes the E2E test deterministic.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 class="card-title">Known limits</h3>
+    <p class="small muted" style="margin:0">A spread that appears and disappears between price updates is missed (Reactive only sees emitted events). The two legs execute as separate callbacks — if one leg fails (e.g. executor out of inventory), the other still executes and the position is unbalanced until the next opportunity. If an executor runs out of callback reserves, callbacks stop arriving until topped up; funds are delayed, never lost.</p>
+  </div>
+</section>
+
+<footer>
+  <p>FlashArb &middot; Reactive Omni Buildathon, Track 1 &ldquo;Every Second Counts&rdquo; &middot; Testnet demo &mdash; Base Sepolia (84532) + Unichain Sepolia (1301) + Reactive Lasna (5318007).</p>
+  <p>RPCs: <span class="mono">https://sepolia.base.org</span> &middot; <span class="mono">https://sepolia.unichain.org</span> &middot; <span class="mono">https://lasna-rpc.rnk.dev/</span> &middot; Explorers: <a href="https://sepolia.basescan.org" target="_blank" rel="noopener">sepolia.basescan.org</a> &middot; <a href="https://sepolia.uniscan.xyz" target="_blank" rel="noopener">sepolia.uniscan.xyz</a> &middot; <a href="https://lasna.reactscan.net" target="_blank" rel="noopener">lasna.reactscan.net</a></p>
+  <p class="dim">This page is read-only: it never asks for a private key, never connects a wallet, and has no transaction-sending button.</p>
+</footer>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
