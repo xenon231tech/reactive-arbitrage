@@ -11,7 +11,7 @@
 - **Tags:** Reactive Network, DeFi, Cross-chain, Arbitrage, Automation, Solidity, Base Sepolia, Unichain Sepolia
 - **Website:** https://flasharb-xenon231techs-projects.vercel.app/
 - **GitHub:** https://github.com/xenon231tech/reactive-arbitrage
-- **Video:** [TODO — user uploads demo video to YouTube] Mirror (live, 1:15, 1920x1080, 7,192,312 bytes, verified HTTP 200): https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4
+- **Video:** https://youtu.be/2WFHirFYUI8 (uploaded to YouTube by user 4 Dec 2026 ~06:06 WIB, title "FlashArb: Cross-Chain Arbitrage in 2 Seconds with Reactive Network | Reactive Omni Buildathon"). Mirror (live, 1:15, 1920x1080, 7,192,312 bytes, verified HTTP 200): https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4
 - **Blockchain:** Reactive Network (Lasna testnet) · Base Sepolia · Unichain Sepolia
 
 ## Description (for the DoraHacks description box)
@@ -73,8 +73,14 @@ sized from pre-funded inventory). After test 2 the RSC was in debt
 (0.0066891 lREACT) and suspended; it was topped up 4 Dec 2026 ~05:33 WIB
 (faucet tx `0x69ef1538542e760e669042d14b8925080e3651af38d61e22ea499280bcddeac1`,
 depositTo tx `0xff6dbfd109bd58a0b718d595ee3c35ba3bc6f4f872b90693dbfa640828b03652`)
-and is active again — reserves 0.1933109 lREACT, debt 0.0 (verified live
-via RPC).
+and topped up again ~06:00 WIB to **reserves 1.0033109 lREACT, debt 0.0**
+(verified live via RPC) — big top-up txs: deposit 0.6 lREACT
+`0xc0e59e33f27b603b2062f59016bb2056bfb8b4858e2a394a887da67ea14d0151`, faucet
+0.01 Sepolia ETH
+`0xf3d3c6f672f24de13ed44870a0d1bdb9d64a89a7a724595dc0071a1d9c3b6a13`,
+deposit 0.21 lREACT
+`0x8e581a4d13174d7c10bab44f3bcc470d7bb92cd5769872cff962236b86c82f7b`.
+Hunting wallet still holds 1.0796595 lREACT as backup.
 
 ## Submission checklist
 
