@@ -11,7 +11,7 @@
 - **Tags:** Reactive Network, DeFi, Cross-chain, Arbitrage, Automation, Solidity, Base Sepolia, Unichain Sepolia
 - **Website:** https://flasharb-xenon231techs-projects.vercel.app/
 - **GitHub:** https://github.com/xenon231tech/reactive-arbitrage
-- **Video:** [TODO — user uploads demo video to YouTube; mirror: https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4]
+- **Video:** [TODO — user uploads demo video to YouTube] Mirror (live, 1:15, 1920x1080, 7,192,312 bytes, verified HTTP 200): https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4
 - **Blockchain:** Reactive Network (Lasna testnet) · Base Sepolia · Unichain Sepolia
 
 ## Description (for the DoraHacks description box)
@@ -75,10 +75,10 @@ never lost.
 
 ## Submission checklist
 
-- [x] Repo link — https://github.com/xenon231tech/reactive-arbitrage (push pending)
+- [x] Repo link — https://github.com/xenon231tech/reactive-arbitrage (pushed 4 Dec 2026 ~03:09 WIB, commit adf242e2fc82a0dc8b46072d08ca632797d62013, 19 files; provider "Initial commit" 9e90ead3 sits underneath)
 - [x] Reactive contract address: `0xC88521847198893af1be514D82F2f2e5f8da19d1` (Lasna)
 - [x] Destination contract addresses: `0x439a7bbe66281e4Bede8a058CC6AA6D020648517` (Base Sepolia + Unichain Sepolia)
 - [x] Transaction hashes: see Description above + `deployments.json`
-- [ ] Demo video (max 3 min) — [TODO]
+- [x] Demo video (max 3 min) — https://flasharb-xenon231techs-projects.vercel.app/demo-video.mp4 (1:15, 1920x1080, narrated, verified 200 + 7,192,312 bytes, 4 Dec 2026). YouTube upload is the user's step.
 - [x] Frontend deployed — https://flasharb-xenon231techs-projects.vercel.app/ (verified 200, SSO off, 4 Dec 2026)
 - [ ] Submit on DoraHacks — user's step, with parent's copy-paste values
